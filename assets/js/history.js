@@ -159,7 +159,7 @@
     var n = Object.keys(placed).length;
     if (prog) prog.textContent = n + " / " + total;
     if (simHouse) simHouse.classList.toggle("is-complete", n === total);
-    if (n === total) setFeed(true, "<b>اكتمل متحف العصور.</b> لاحظي كيف تغيّر الطراز من الرمزية والفخامة إلى البساطة والوظيفة.");
+    if (n === total) setFeed(true, "<b>اكتمل متحف العصور.</b> لاحظ كيف تغيّر الطراز من الرمزية والفخامة إلى البساطة والوظيفة.");
   }
   function slotAt(x, y) {
     var hit = null;
@@ -191,7 +191,7 @@
     var hit = slotAt(x, y); hover(null);
     if (!hit) return false;
     if (hit === id) { placeItem(id); return true; }
-    setFeed(false, "هذه القطعة لا تنتمي إلى طراز هذا العصر. راجعي مميزات العصور في الشرح، أو اضغطي «تلميح».");
+    setFeed(false, "هذه القطعة لا تنتمي إلى طراز هذا العصر. راجع مميزات العصور في الشرح، أو اضغط «تلميح».");
     return true;
   }
   qsa(".piece", tray).forEach(function (el) {
@@ -215,7 +215,7 @@
       if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost); ghost = null;
       if (simHouse) simHouse.classList.remove("is-drag");
       hover(null);
-      if (!moved) { setArmed(el); setFeed(null, "اخترتِ قطعة؛ اضغطي الآن على غرفة عصرها، أو اضغطي «تلميح»."); return; }
+      if (!moved) { setArmed(el); setFeed(null, "اخترت قطعة؛ اضغط الآن على غرفة عصرها، أو اضغط «تلميح»."); return; }
       tryPlace(id, ev.clientX, ev.clientY);
     }
     el.addEventListener("pointerup", end);
@@ -223,12 +223,12 @@
   });
   if (simHouse) simHouse.addEventListener("pointerup", function (ev) {
     if (!armed) return;
-    if (!tryPlace(armed.getAttribute("data-id"), ev.clientX, ev.clientY)) setFeed(null, "اضغطي على إحدى الغرف المرقّمة.");
+    if (!tryPlace(armed.getAttribute("data-id"), ev.clientX, ev.clientY)) setFeed(null, "اضغط على إحدى الغرف المرقّمة.");
   });
   var hintBtn = qs("#sim-hint");
   if (hintBtn) hintBtn.addEventListener("click", function () {
     qsa(".slot", simHouse).forEach(function (s) { s.classList.remove("is-hint"); });
-    if (!armed) { setFeed(null, "اختاري قطعة أثاث أولاً، ثم اضغطي «تلميح» لإظهار غرفة عصرها."); return; }
+    if (!armed) { setFeed(null, "اختر قطعة أثاث أولاً، ثم اضغط «تلميح» لإظهار غرفة عصرها."); return; }
     var id = armed.getAttribute("data-id");
     var s = qs('.slot[data-id="' + id + '"]', simHouse);
     if (s) { void s.offsetWidth; s.classList.add("is-hint"); }
@@ -240,7 +240,7 @@
     qsa(".item-layer", simHouse).forEach(function (n) { n.classList.remove("is-placed"); });
     qsa(".piece", tray).forEach(function (p) { p.classList.remove("is-used"); });
     setArmed(null);
-    setFeed(null, "ضعي كل قطعة أثاث في غرفة عصرها المرقّمة.");
+    setFeed(null, "ضع كل قطعة أثاث في غرفة عصرها المرقّمة.");
     updateProgress();
   });
   updateProgress();
@@ -254,7 +254,7 @@
     oi = 0;
     oSlots.innerHTML = ORDER.map(function (_, i) { return '<div class="order-slot"><span class="ltr">' + (i + 1) + "</span></div>"; }).join("");
     oPool.innerHTML = shuffled.map(function (id) { return '<button type="button" data-id="' + id + '">' + ERAS[id].n + "</button>"; }).join("");
-    oStat.textContent = "ابدئي بالعصر الأقدم.";
+    oStat.textContent = "ابدأ بالعصر الأقدم.";
     qsa("button", oPool).forEach(function (b) {
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-id");
@@ -262,9 +262,9 @@
           var s = qsa(".order-slot", oSlots)[oi];
           s.textContent = ERAS[id].n + " · " + ERAS[id].d; s.classList.add("is-ok");
           b.hidden = true; oi += 1;
-          oStat.textContent = oi === ORDER.length ? "أحسنتِ، الترتيب الزمني صحيح." : "صحيح، تابعي.";
+          oStat.textContent = oi === ORDER.length ? "أحسنت، الترتيب الزمني صحيح." : "صحيح، تابع.";
         } else {
-          b.classList.add("is-bad"); oStat.textContent = "ليس هذا العصر التالي زمنياً، راجعي التواريخ في الخط الزمني.";
+          b.classList.add("is-bad"); oStat.textContent = "ليس هذا العصر التالي زمنياً، راجع التواريخ في الخط الزمني.";
           setTimeout(function () { b.classList.remove("is-bad"); }, 700);
         }
       });
@@ -282,12 +282,12 @@
         qsa("#match-root .mbtn.is-on").forEach(function (b) { b.classList.remove("is-on"); });
         mTerm = btn; btn.classList.add("is-on"); return;
       }
-      if (!mTerm) { st.textContent = "اختاري العصر أولاً."; return; }
+      if (!mTerm) { st.textContent = "اختر العصر أولاً."; return; }
       if (mTerm.getAttribute("data-pair") === btn.getAttribute("data-pair")) {
         mTerm.classList.remove("is-on"); mTerm.classList.add("is-ok"); btn.classList.add("is-ok"); mTerm = null;
-        st.textContent = qsa("#match-root .mbtn[data-kind='term']:not(.is-ok)").length ? "ربط صحيح." : "أحسنتِ، اكتمل الربط.";
+        st.textContent = qsa("#match-root .mbtn[data-kind='term']:not(.is-ok)").length ? "ربط صحيح." : "أحسنت، اكتمل الربط.";
       } else {
-        btn.classList.add("is-bad"); st.textContent = "الربط غير صحيح، حاولي مرة أخرى.";
+        btn.classList.add("is-bad"); st.textContent = "الربط غير صحيح، حاول مرة أخرى.";
         setTimeout(function () { btn.classList.remove("is-bad"); }, 700);
       }
     });
@@ -311,7 +311,7 @@
     if (!mount) return;
     if (qi >= Q.length) {
       var s = ans.reduce(function (t, v, i) { return t + (v === Q[i].a ? 1 : 0); }, 0);
-      mount.innerHTML = '<div class="score-box"><div class="num"><span class="ltr">' + s + " / " + Q.length + '</span></div><p>انتهى الاختبار القصير. راجعي الإجابات غير الصحيحة بالعودة إلى شرح الدرس.</p><div class="q-nav" style="justify-content:center"><button type="button" id="quiz-retry">إعادة الاختبار</button></div></div>';
+      mount.innerHTML = '<div class="score-box"><div class="num"><span class="ltr">' + s + " / " + Q.length + '</span></div><p>انتهى الاختبار القصير. راجع الإجابات غير الصحيحة بالعودة إلى شرح الدرس.</p><div class="q-nav" style="justify-content:center"><button type="button" id="quiz-retry">إعادة الاختبار</button></div></div>';
       qs("#quiz-retry").addEventListener("click", function () { qi = 0; ans = Q.map(function () { return null; }); render(); });
       return;
     }
@@ -326,7 +326,7 @@
     if (ans[qi] !== null) qs("#q-feed").textContent = (ans[qi] === it.a ? "إجابة صحيحة. " : "إجابة غير صحيحة. ") + it.w;
     qsa(".choice", mount).forEach(function (b) { b.addEventListener("click", function () { if (ans[qi] !== null) return; ans[qi] = +b.getAttribute("data-i"); render(); }); });
     qs("#q-prev").addEventListener("click", function () { if (qi) { qi--; render(); } });
-    qs("#q-next").addEventListener("click", function () { if (ans[qi] === null) { qs("#q-feed").textContent = "اختاري إجابة أولاً."; return; } qi++; render(); });
+    qs("#q-next").addEventListener("click", function () { if (ans[qi] === null) { qs("#q-feed").textContent = "اختر إجابة أولاً."; return; } qi++; render(); });
   }
   render();
   var pb = qs("#print-ws"); if (pb) pb.addEventListener("click", function () { window.print(); });

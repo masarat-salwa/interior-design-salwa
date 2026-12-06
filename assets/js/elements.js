@@ -101,7 +101,7 @@
       ],
       done: "الإضاءة الوظيفية لأداء مهام محددة مثل القراءة، والإضاءة التجميلية عنصر جمالي بحد ذاتها." },
     { el: "النمط", tag: "النمط: إيقاع بصري",
-      brief: "أضيفي إيقاعاً بصرياً وشخصية مميزة للغرفة.",
+      brief: "أضف إيقاعاً بصرياً وشخصية مميزة للغرفة.",
       opts: [
         { t: "زخارف عشوائية مختلفة على كل سطح دون تكرار", why: "النمط هو تكرار منتظم لعناصر مرئية، والزخارف العشوائية لا تُضفي طابعاً موحداً." },
         { t: "ترك جميع الأسطح سادة", why: "النمط يخلق إيقاعاً بصرياً يُوجّه العين داخل الفراغ ويُضفي شخصية مميزة." },
@@ -178,7 +178,7 @@
       stage.classList.remove("is-drop");
       if (!moved) { apply(i); return; }
       if (overStage(ev.clientX, ev.clientY)) apply(i);
-      else bfeed(null, "أفلتي البطاقة فوق الغرفة لتطبيق العنصر.");
+      else bfeed(null, "أفلت البطاقة فوق الغرفة لتطبيق العنصر.");
     }
     el.addEventListener("pointerup", end);
     el.addEventListener("pointercancel", function () { down = false; if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost); ghost = null; stage.classList.remove("is-drop"); });
@@ -191,7 +191,7 @@
   qs("#build-reset").addEventListener("click", function () {
     layers.forEach(function (l) { l.parentNode.removeChild(l); }); layers = []; cur = 0;
     tagEl.textContent = "الغرفة قبل التصميم";
-    bfeed(null, "ابدئي بالخطوة الأولى: المساحة."); renderStep();
+    bfeed(null, "ابدأ بالخطوة الأولى: المساحة."); renderStep();
   });
   renderStep();
 
@@ -200,17 +200,17 @@
   var pool = qs("#cls-pool"), clsSel = null, clsStat = qs("#cls-status");
   pool.innerHTML = CLS.map(function (c, i) { return '<button type="button" data-i="' + i + '">' + c[0] + "</button>"; }).join("");
   qsa("button", pool).forEach(function (b) {
-    b.addEventListener("click", function () { clsSel = b; qsa("button", pool).forEach(function (x) { x.classList.toggle("is-on", x === b); }); clsStat.textContent = "اضغطي الآن على المجموعة المناسبة."; });
+    b.addEventListener("click", function () { clsSel = b; qsa("button", pool).forEach(function (x) { x.classList.toggle("is-on", x === b); }); clsStat.textContent = "اضغط الآن على المجموعة المناسبة."; });
   });
   qsa(".cls-bin").forEach(function (bin) {
     bin.addEventListener("click", function () {
-      if (!clsSel) { clsStat.textContent = "اختاري عنصراً أولاً."; return; }
+      if (!clsSel) { clsStat.textContent = "اختر عنصراً أولاً."; return; }
       var c = CLS[+clsSel.getAttribute("data-i")];
       if (c[1] === bin.getAttribute("data-bin")) {
         qs(".got", bin).insertAdjacentHTML("beforeend", "<span>" + c[0] + "</span>");
         clsSel.hidden = true; clsSel.classList.remove("is-on"); clsSel = null;
         var left = qsa("button:not([hidden])", pool).length;
-        clsStat.textContent = left ? "تصنيف صحيح، تابعي." : "أحسنتِ، اكتمل التصنيف كما ورد في الكتاب.";
+        clsStat.textContent = left ? "تصنيف صحيح، تابع." : "أحسنت، اكتمل التصنيف كما ورد في الكتاب.";
       } else {
         var s = clsSel; s.classList.add("is-bad"); setTimeout(function () { s.classList.remove("is-bad"); }, 700);
         clsStat.textContent = c[1] === "aes" ? "«" + c[0] + "» من أمثلة العناصر الجمالية في المسكن." : "«" + c[0] + "» من أمثلة العناصر الوظيفية في المسكن.";
@@ -236,12 +236,12 @@
         qsa("#match-root .mbtn.is-on").forEach(function (b) { b.classList.remove("is-on"); });
         mTerm = btn; btn.classList.add("is-on"); return;
       }
-      if (!mTerm) { st.textContent = "اختاري العصر أولاً."; return; }
+      if (!mTerm) { st.textContent = "اختر العصر أولاً."; return; }
       if (mTerm.getAttribute("data-pair") === btn.getAttribute("data-pair")) {
         mTerm.classList.remove("is-on"); mTerm.classList.add("is-ok"); btn.classList.add("is-ok"); mTerm = null;
-        st.textContent = qsa("#match-root .mbtn[data-kind='term']:not(.is-ok)").length ? "ربط صحيح." : "أحسنتِ، اكتمل الربط.";
+        st.textContent = qsa("#match-root .mbtn[data-kind='term']:not(.is-ok)").length ? "ربط صحيح." : "أحسنت، اكتمل الربط.";
       } else {
-        btn.classList.add("is-bad"); st.textContent = "الربط غير صحيح، حاولي مرة أخرى.";
+        btn.classList.add("is-bad"); st.textContent = "الربط غير صحيح، حاول مرة أخرى.";
         setTimeout(function () { btn.classList.remove("is-bad"); }, 700);
       }
     });
@@ -266,7 +266,7 @@
     if (!mount) return;
     if (qi >= Q.length) {
       var s = ans.reduce(function (t, v, i) { return t + (v === Q[i].a ? 1 : 0); }, 0);
-      mount.innerHTML = '<div class="score-box"><div class="num"><span class="ltr">' + s + " / " + Q.length + '</span></div><p>انتهى الاختبار القصير. راجعي الإجابات غير الصحيحة بالعودة إلى شرح الدرس.</p><div class="q-nav" style="justify-content:center"><button type="button" id="quiz-retry">إعادة الاختبار</button></div></div>';
+      mount.innerHTML = '<div class="score-box"><div class="num"><span class="ltr">' + s + " / " + Q.length + '</span></div><p>انتهى الاختبار القصير. راجع الإجابات غير الصحيحة بالعودة إلى شرح الدرس.</p><div class="q-nav" style="justify-content:center"><button type="button" id="quiz-retry">إعادة الاختبار</button></div></div>';
       qs("#quiz-retry").addEventListener("click", function () { qi = 0; ans = Q.map(function () { return null; }); render(); });
       return;
     }
@@ -281,7 +281,7 @@
     if (ans[qi] !== null) qs("#q-feed").textContent = (ans[qi] === it.a ? "إجابة صحيحة. " : "إجابة غير صحيحة. ") + it.w;
     qsa(".choice", mount).forEach(function (b) { b.addEventListener("click", function () { if (ans[qi] !== null) return; ans[qi] = +b.getAttribute("data-i"); render(); }); });
     qs("#q-prev").addEventListener("click", function () { if (qi) { qi--; render(); } });
-    qs("#q-next").addEventListener("click", function () { if (ans[qi] === null) { qs("#q-feed").textContent = "اختاري إجابة أولاً."; return; } qi++; render(); });
+    qs("#q-next").addEventListener("click", function () { if (ans[qi] === null) { qs("#q-feed").textContent = "اختر إجابة أولاً."; return; } qi++; render(); });
   }
   render();
   var pb = qs("#print-ws"); if (pb) pb.addEventListener("click", function () { window.print(); });

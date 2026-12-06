@@ -201,7 +201,7 @@
     if (simHouse) simHouse.classList.toggle("is-complete", n === totalPieces);
     if (n === totalPieces && feed) {
       feed.className = "feedback is-ok";
-      feed.innerHTML = "<b>اكتمل ترتيب البيت.</b> راجعي مواضع العناصر ووظائفها كما وردت في الدرس.";
+      feed.innerHTML = "<b>اكتمل ترتيب البيت.</b> راجع مواضع العناصر ووظائفها كما وردت في الدرس.";
     }
   }
 
@@ -274,7 +274,7 @@
       placeItem(id);
       return true;
     }
-    setFeed(false, "هذا الموضع لا يناسب هذا العنصر. راجعي وظيفة العنصر في البيت الكويتي القديم، أو اضغطي «تلميح» لإظهار موضعه.");
+    setFeed(false, "هذا الموضع لا يناسب هذا العنصر. راجع وظيفة العنصر في البيت الكويتي القديم، أو اضغط «تلميح» لإظهار موضعه.");
     return true;
   }
 
@@ -326,7 +326,7 @@
       highlightSlot(null);
       if (!moved) {
         setArmed(el);
-        setFeed(null, "اختيري العنصر ثم اضغطي موضعه في البيت، أو اسحبيه مباشرة.");
+        setFeed(null, "اختر العنصر ثم اضغط موضعه في البيت، أو اسحبه مباشرة.");
         return;
       }
       tryPlace(id, src, x, y);
@@ -358,7 +358,7 @@
       qsa(".slot", simHouse).forEach(function (s) { s.classList.remove("is-hint", "is-hover"); });
       qsa(".piece", tray).forEach(function (p) { p.classList.remove("is-used"); });
       setArmed(null);
-      setFeed(null, "ضعي كل عنصر في موضعه المرقّم داخل البيت المفتوح.");
+      setFeed(null, "ضع كل عنصر في موضعه المرقّم داخل البيت المفتوح.");
       updateProgress();
     });
   }
@@ -369,7 +369,7 @@
       qsa(".slot", simHouse).forEach(function (s) { s.classList.remove("is-hint"); });
       var id = armed ? armed.getAttribute("data-id") : null;
       if (!id) {
-        setFeed(null, "اختاري عنصراً أولاً، ثم اضغطي «تلميح» لإظهار موضعه المرقّم.");
+        setFeed(null, "اختر عنصراً أولاً، ثم اضغط «تلميح» لإظهار موضعه المرقّم.");
         return;
       }
       if (placed[id]) return;
@@ -422,13 +422,13 @@
         var status = qs("#match-status");
         if (status) {
           status.textContent = left.length === 0
-            ? "أحسنتِ، اكتمل الربط بين المصطلحات وتعريفاتها."
+            ? "أحسنت، اكتمل الربط بين المصطلحات وتعريفاتها."
             : "ربط صحيح.";
         }
       } else {
         btn.classList.add("is-bad");
         var status = qs("#match-status");
-        if (status) status.textContent = "الربط غير صحيح، حاولي مرة أخرى.";
+        if (status) status.textContent = "الربط غير صحيح، حاول مرة أخرى.";
         setTimeout(function () {
           btn.classList.remove("is-bad");
           if (matchState.term) matchState.term.classList.remove("is-on");
@@ -564,7 +564,7 @@
       var score = answers.reduce(function (s, v, i) {
         return s + (v === questions[i].a ? 1 : 0);
       }, 0);
-      quizMount.innerHTML = '<div class="score-box"><div class="num"><span class="ltr">' + score + " / " + questions.length + '</span></div><p>انتهى الاختبار القصير. راجعي الإجابات غير الصحيحة بالعودة إلى شرح الدرس.</p><div class="q-nav" style="justify-content:center"><button type="button" id="quiz-retry">إعادة الاختبار</button></div></div>';
+      quizMount.innerHTML = '<div class="score-box"><div class="num"><span class="ltr">' + score + " / " + questions.length + '</span></div><p>انتهى الاختبار القصير. راجع الإجابات غير الصحيحة بالعودة إلى شرح الدرس.</p><div class="q-nav" style="justify-content:center"><button type="button" id="quiz-retry">إعادة الاختبار</button></div></div>';
       qs("#quiz-retry").addEventListener("click", function () {
         qi = 0;
         answers = new Array(questions.length).fill(null);
@@ -602,7 +602,7 @@
     qs("#q-next").addEventListener("click", function () {
       if (answers[qi] === null) {
         var f = qs("#q-feed");
-        if (f) f.textContent = "اختاري إجابة أولاً.";
+        if (f) f.textContent = "اختر إجابة أولاً.";
         return;
       }
       qi += 1;

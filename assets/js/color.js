@@ -113,18 +113,18 @@
     poolEl.innerHTML = order.slice().sort(function (a, b) { return ((a * 5) % 11) - ((b * 5) % 11); }).map(function (i) {
       return '<button type="button" data-i="' + i + '"><i style="background:' + W[i][0] + '"></i>' + W[i][1] + "</button>";
     }).join("");
-    function pick(b) { sel = b; qsa("button", poolEl).forEach(function (x) { x.classList.toggle("is-on", x === b); }); st.textContent = "اضغطي الآن على موضع اللون في العجلة."; }
+    function pick(b) { sel = b; qsa("button", poolEl).forEach(function (x) { x.classList.toggle("is-on", x === b); }); st.textContent = "اضغط الآن على موضع اللون في العجلة."; }
     qsa("button", poolEl).forEach(function (b) { b.addEventListener("click", function () { pick(b); }); });
     function place(p) {
       var i = +p.getAttribute("data-i");
       if (placed[i]) return;
-      if (!sel) { st.textContent = "اختاري لوناً أولاً."; return; }
+      if (!sel) { st.textContent = "اختر لوناً أولاً."; return; }
       var c = +sel.getAttribute("data-i");
       if (c === i) {
         placed[i] = true; p.setAttribute("fill", W[i][0]); p.setAttribute("stroke", "#fff"); p.removeAttribute("stroke-dasharray"); p.classList.add("pop");
         sel.hidden = true; sel = null;
         var left = qsa("button:not([hidden])", poolEl).length;
-        st.textContent = left ? "موضع صحيح. " + TYPE[W[i][2]] + "." : "أحسنتِ، اكتملت عجلة الألوان: 12 لوناً تبدأ بالأحمر وتدور عكس عقارب الساعة.";
+        st.textContent = left ? "موضع صحيح. " + TYPE[W[i][2]] + "." : "أحسنت، اكتملت عجلة الألوان: 12 لوناً تبدأ بالأحمر وتدور عكس عقارب الساعة.";
       } else {
         var k = W[c][2];
         st.textContent = k === "p" ? "الألوان الأساسية توضع في ثلاث نقاط متساوية على الدائرة (تشكل مثلثاً متساوي الأضلاع)." :

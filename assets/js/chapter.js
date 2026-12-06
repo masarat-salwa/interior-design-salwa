@@ -116,7 +116,7 @@
         if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost); ghost = null;
         stage.classList.remove("is-drop");
         if (!moved) { apply(i); return; }
-        if (overStage(ev.clientX, ev.clientY)) apply(i); else bfeed(null, "أفلتي البطاقة فوق الصورة لتطبيقها.");
+        if (overStage(ev.clientX, ev.clientY)) apply(i); else bfeed(null, "أفلت البطاقة فوق الصورة لتطبيقها.");
       }
       el.addEventListener("pointerup", end);
       el.addEventListener("pointercancel", function () { down = false; if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost); ghost = null; stage.classList.remove("is-drop"); });
@@ -144,19 +144,19 @@
     var order = items.map(function (_, i) { return i; });
     if (CH.cls.shuffle !== false) order.sort(function (a, b) { return ((a * 7 + 3) % items.length) - ((b * 7 + 3) % items.length); });
     pool.innerHTML = order.map(function (i) { return '<button type="button" data-i="' + i + '">' + items[i][0] + "</button>"; }).join("");
-    function pick(b) { clsSel = b; qsa("button", pool).forEach(function (x) { x.classList.toggle("is-on", x === b); }); clsStat.textContent = "اضغطي الآن على المجموعة المناسبة."; }
+    function pick(b) { clsSel = b; qsa("button", pool).forEach(function (x) { x.classList.toggle("is-on", x === b); }); clsStat.textContent = "اضغط الآن على المجموعة المناسبة."; }
     qsa("button", pool).forEach(function (b) { b.addEventListener("click", function () { pick(b); }); });
     function drop(bin) {
-      if (!clsSel) { clsStat.textContent = "اختاري بطاقة أولاً."; return; }
+      if (!clsSel) { clsStat.textContent = "اختر بطاقة أولاً."; return; }
       var c = items[+clsSel.getAttribute("data-i")];
       if (c[1] === bin.getAttribute("data-bin")) {
         qs(".got", bin).insertAdjacentHTML("beforeend", "<span>" + c[0] + "</span>");
         clsSel.hidden = true; clsSel.classList.remove("is-on"); clsSel = null;
         var left = qsa("button:not([hidden])", pool).length;
-        clsStat.textContent = left ? "تصنيف صحيح، تابعي." : (CH.cls.done || "أحسنتِ، اكتمل التصنيف كما ورد في الكتاب.");
+        clsStat.textContent = left ? "تصنيف صحيح، تابع." : (CH.cls.done || "أحسنت، اكتمل التصنيف كما ورد في الكتاب.");
       } else {
         var s = clsSel; s.classList.add("is-bad"); setTimeout(function () { s.classList.remove("is-bad"); }, 700);
-        clsStat.textContent = c[2] || "التصنيف غير صحيح، راجعي الشرح وحاولي مرة أخرى.";
+        clsStat.textContent = c[2] || "التصنيف غير صحيح، راجع الشرح وحاولي مرة أخرى.";
       }
     }
     qsa(".cls-bin").forEach(function (bin) { bin.addEventListener("click", function () { drop(bin); }); });
@@ -173,12 +173,12 @@
           qsa(".mbtn.is-on", root).forEach(function (b) { b.classList.remove("is-on"); });
           mTerm = btn; btn.classList.add("is-on"); return;
         }
-        if (!mTerm) { st.textContent = "اختاري بطاقة من العمود الأول أولاً."; return; }
+        if (!mTerm) { st.textContent = "اختر بطاقة من العمود الأول أولاً."; return; }
         if (mTerm.getAttribute("data-pair") === btn.getAttribute("data-pair")) {
           mTerm.classList.remove("is-on"); mTerm.classList.add("is-ok"); btn.classList.add("is-ok"); mTerm = null;
-          st.textContent = qsa(".mbtn[data-kind='term']:not(.is-ok)", root).length ? "ربط صحيح." : "أحسنتِ، اكتمل الربط.";
+          st.textContent = qsa(".mbtn[data-kind='term']:not(.is-ok)", root).length ? "ربط صحيح." : "أحسنت، اكتمل الربط.";
         } else {
-          btn.classList.add("is-bad"); st.textContent = "الربط غير صحيح، حاولي مرة أخرى.";
+          btn.classList.add("is-bad"); st.textContent = "الربط غير صحيح، حاول مرة أخرى.";
           setTimeout(function () { btn.classList.remove("is-bad"); }, 700);
         }
       });
@@ -202,7 +202,7 @@
     if (!mount || !Q.length) return;
     if (qi >= Q.length) {
       var s = ans.reduce(function (t, v, i) { return t + (v === Q[i].a ? 1 : 0); }, 0);
-      mount.innerHTML = '<div class="score-box"><div class="num"><span class="ltr">' + s + " / " + Q.length + '</span></div><p>انتهى الاختبار القصير. راجعي الإجابات غير الصحيحة بالعودة إلى شرح الدرس.</p><div class="q-nav" style="justify-content:center"><button type="button" id="quiz-retry">إعادة الاختبار</button></div></div>';
+      mount.innerHTML = '<div class="score-box"><div class="num"><span class="ltr">' + s + " / " + Q.length + '</span></div><p>انتهى الاختبار القصير. راجع الإجابات غير الصحيحة بالعودة إلى شرح الدرس.</p><div class="q-nav" style="justify-content:center"><button type="button" id="quiz-retry">إعادة الاختبار</button></div></div>';
       qs("#quiz-retry").addEventListener("click", function () { qi = 0; ans = Q.map(function () { return null; }); render(); });
       return;
     }
@@ -217,7 +217,7 @@
     if (ans[qi] !== null) qs("#q-feed").textContent = (ans[qi] === it.a ? "إجابة صحيحة. " : "إجابة غير صحيحة. ") + it.w;
     qsa(".choice", mount).forEach(function (b) { b.addEventListener("click", function () { if (ans[qi] !== null) return; ans[qi] = +b.getAttribute("data-i"); render(); }); });
     qs("#q-prev").addEventListener("click", function () { if (qi) { qi--; render(); } });
-    qs("#q-next").addEventListener("click", function () { if (ans[qi] === null) { qs("#q-feed").textContent = "اختاري إجابة أولاً."; return; } qi++; render(); });
+    qs("#q-next").addEventListener("click", function () { if (ans[qi] === null) { qs("#q-feed").textContent = "اختر إجابة أولاً."; return; } qi++; render(); });
   }
   render();
   QA.quizAnswer = function (i) { ans[qi] = i; render(); };

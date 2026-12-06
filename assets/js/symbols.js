@@ -22,7 +22,7 @@
   function draw() {
     renderSteps(); highlight();
     if (cur >= S.steps.length) {
-      brief.innerHTML = "<p class='sy-k'>قرأتِ جميع الرموز</p><p>" + S.doneMsg + "</p>"; opts.innerHTML = ""; mixWrap.hidden = false; tag.textContent = "المخطط مقروءاً"; return;
+      brief.innerHTML = "<p class='sy-k'>قرأت جميع الرموز</p><p>" + S.doneMsg + "</p>"; opts.innerHTML = ""; mixWrap.hidden = false; tag.textContent = "المخطط مقروءاً"; return;
     }
     mixWrap.hidden = true;
     var s = S.steps[cur], n = s.opts.length, ord = []; for (var k = 0; k < n; k++) ord.push((k + cur) % n);

@@ -43,12 +43,12 @@
       opts.innerHTML = "";
       brief.innerHTML = '<p class="ss-k">اكتمل ' + s.name + ' <span class="en">(' + s.en + ")</span></p><ul>" + s.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul>";
       next.hidden = false;
-      next.textContent = done.every(Boolean) ? "أحسنتِ، اكتملت الأنماط التسعة" : "النمط التالي ←";
+      next.textContent = done.every(Boolean) ? "أحسنت، اكتملت الأنماط التسعة" : "النمط التالي ←";
       return;
     }
     next.hidden = true;
     var c = CATS[part];
-    brief.innerHTML = '<p class="ss-k">العميلة تطلب: ' + s.name + ' <span class="en">(' + s.en + ")</span></p><p>" + s.brief + '</p><p class="ss-q">اختاري <b>' + c[1] + "</b> المناسبة لهذا النمط:</p>";
+    brief.innerHTML = '<p class="ss-k">العميلة تطلب: ' + s.name + ' <span class="en">(' + s.en + ")</span></p><p>" + s.brief + '</p><p class="ss-q">اختر <b>' + c[1] + "</b> المناسبة لهذا النمط:</p>";
     opts.innerHTML = choicesFor(cur, part).map(function (o) {
       return '<button type="button" class="opt" data-i="' + o.i + '"><b>' + c[1] + "</b>" + S[o.i][c[0]] + "</button>";
     }).join("");
@@ -74,7 +74,7 @@
     top.src = S[i].img; top.alt = "غرفة الجلوس بـ" + S[i].name;
     tag.textContent = S[i].name;
     setReveal(part, false);
-    feed.className = "feedback ss-feed"; feed.innerHTML = done[i] ? "هذا النمط مكتمل. اضغطي مطوّلاً على زر المقارنة لرؤية الغرفة قبل التصميم." : "اختاري البطاقة المناسبة لتظهر الغرفة بالنمط المطلوب تدريجياً.";
+    feed.className = "feedback ss-feed"; feed.innerHTML = done[i] ? "هذا النمط مكتمل. اضغط مطوّلاً على زر المقارنة لرؤية الغرفة قبل التصميم." : "اختر البطاقة المناسبة لتظهر الغرفة بالنمط المطلوب تدريجياً.";
     renderRail(); renderPart();
   }
   next.addEventListener("click", function () {
