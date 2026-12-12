@@ -476,3 +476,9 @@ a.teaser:hover { border-color: var(--accent); transform: translateY(-2px); }
   .brand .name{font-size:15px}
   .mark-logo{width:26px;height:auto}
 }
+
+/* Phone footer wrap fix (2026-12): prevent horizontal overflow */
+@media (max-width:720px){
+  .site-foot,.credit{flex-wrap:wrap;padding:6px 8px;max-width:100%;box-sizing:border-box}
+  .site-foot p,.credit p{white-space:normal;min-width:0;overflow-wrap:anywhere}
+}
