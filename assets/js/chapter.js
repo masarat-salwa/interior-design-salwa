@@ -193,7 +193,7 @@
   /* ---------- summary strip ---------- */
   var strip = qs("#el-strip");
   if (strip && CH.strip) CH.strip.forEach(function (s) {
-    strip.insertAdjacentHTML("beforeend", '<figure><img src="' + s[0] + '" alt=""' + (s[3] ? ' style="object-position:' + s[3] + '"' : "") + '><figcaption><b>' + s[1] + "</b>" + s[2] + "</figcaption></figure>");
+    strip.insertAdjacentHTML("beforeend", '<figure><img loading="lazy" decoding="async" src="' + s[0] + '" alt=""' + (s[3] ? ' style="object-position:' + s[3] + '"' : "") + '><figcaption><b>' + s[1] + "</b>" + s[2] + "</figcaption></figure>");
   });
 
   /* ---------- quiz ---------- */

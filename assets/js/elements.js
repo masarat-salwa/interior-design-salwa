@@ -223,7 +223,7 @@
   var strip = qs("#el-strip");
   STRIP.forEach(function (s, i) {
     var src = i === 7 ? "../assets/elements/book/circ-plans-a.jpg" : ART + s[0] + ".jpg";
-    strip.insertAdjacentHTML("beforeend", '<figure><img src="' + src + '" alt=""><figcaption><b>' + s[1] + "</b>" + s[2] + "</figcaption></figure>");
+    strip.insertAdjacentHTML("beforeend", '<figure><img loading="lazy" decoding="async" src="' + src + '" alt=""><figcaption><b>' + s[1] + "</b>" + s[2] + "</figcaption></figure>");
   });
 
   /* ---------- matching ---------- */

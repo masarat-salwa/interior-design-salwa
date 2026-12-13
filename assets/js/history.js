@@ -116,7 +116,7 @@
   if (tl) {
     ["egypt", "greek", "roman", "renaissance", "victorian", "contemporary"].forEach(function (id) {
       var e = ERAS[id];
-      tl.insertAdjacentHTML("beforeend", '<figure><img src="../assets/history/book/' + id + '-room.jpg" alt=""><figcaption><b>' + e.n + "</b>" + e.f[0] + "</figcaption></figure>");
+      tl.insertAdjacentHTML("beforeend", '<figure><img loading="lazy" decoding="async" src="../assets/history/book/' + id + '-room.jpg" alt=""><figcaption><b>' + e.n + "</b>" + e.f[0] + "</figcaption></figure>");
     });
   }
 
